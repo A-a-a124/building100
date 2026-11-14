@@ -151,6 +151,8 @@
     if (a.wait > 0) return;
     const p = a.route[a.i]; if (!p) return;
     const dx = p.x - a.x, dz = p.z - a.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d;
+    // never walk into a forklift that is working or on the move right in front (one that has stopped for you lets you pass)
+    if (S.forklifts.some((f) => { if (!f.lift && !(f.path && f.path.length && !f.yieldWhy)) return false; const ox = f.x - a.x, oz = f.z - a.z, al = ox * ux + oz * uz; return al > 0 && al < 3.4 && Math.abs(ox * uz - oz * ux) < 1.5; })) { a.wait = 0.4; a.status = 'Waiting for a forklift to pass'; return; }
     const towards = (Math.abs(uz) > 0.7 && [L.front, L.back].some((zl) => Math.abs(a.z - zl) < 2.8 && (zl - a.z) * uz >= -0.3)) || (Math.abs(ux) > 0.7 && [L.west, L.east].some((xl) => Math.abs(a.x - xl) < 2.8 && (xl - a.x) * ux >= -0.3));
     if (!towards) return;
     const near = S.forklifts.some((f) => f.path && f.path.length && !f.lift && !f.down && Math.hypot(f.x - a.x, f.z - a.z) < 6.5);

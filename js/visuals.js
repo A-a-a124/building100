@@ -271,11 +271,12 @@
   const setFull = B.perf.setFull;
   B.perf.setFull = (on) => {
     setFull(on);
-    const size = on ? 4096 : 2048, ext = on ? 135 : 90;
+    const size = on ? 4096 : 2560, ext = on ? 135 : 115;
     if (sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-    Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: on ? 110 : 70, bottom: on ? -110 : -70 }); sun.shadow.camera.updateProjectionMatrix();
+    Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: on ? 110 : 90, bottom: on ? -110 : -90 }); sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
   };
+  B.perf.setFull(!!(document.getElementById('lyFull') || {}).checked);
 
   // ---------- turn the cinematic look on by itself when the device has room for it ----------
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };

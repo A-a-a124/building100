@@ -49,22 +49,25 @@
   document.head.appendChild(css);
 
   const cur = {};
-  let on = false, i = -1, t = 0, upd = null, was = null, capT = 0, cutting = false, hotT = 0, first = true;
+  let on = false, i = -1, t = 0, upd = null, was = null, capT = 0, cutting = false, hotT = 0, first = true, list = SHOTS, loop = true, onStop = null;
   const title = (s) => (typeof s.title === 'function' ? s.title() : s.title);
   function begin(k) {
-    if (i >= 0 && SHOTS[i].end) SHOTS[i].end();
-    for (let tries = 0; tries < SHOTS.length; tries++) { i = (k + tries + SHOTS.length) % SHOTS.length; upd = SHOTS[i].start(); if (upd) break; }
+    if (i >= 0 && list[i] && list[i].end) list[i].end();
+    for (let tries = 0; tries < list.length; tries++) { i = (k + tries + list.length) % list.length; upd = list[i].start(); if (upd) break; }
     t = 0; first = true; capT = 9;
   }
+  function finish() { cutting = true; $('cnFade').classList.add('on'); setTimeout(stop, 420); }
   function cut(k) {
     if (cutting || !on) return;
+    if (!loop && k >= list.length) return finish();
     cutting = true; $('cnFade').classList.add('on'); document.querySelector('.cnCap').style.opacity = 0;
     setTimeout(() => { if (!on) return; begin(k); setTimeout(() => { $('cnFade').classList.remove('on'); document.querySelector('.cnCap').style.opacity = 1; cutting = false; }, 120); }, 380);
   }
-  function start() {
+  function start(opts) {
     if (on) return;
     const d = document.querySelector('.drawer'); if (d && !d.hidden) $('drawerClose').click();
     if (B.walk && B.walk.active || (B.drive && B.drive.active) || (B.eyes && B.eyes.active())) return B.tools.toast('Leave the current mode first, then start Cinema.');
+    list = opts && opts.shots ? opts.shots : SHOTS; loop = !(opts && opts.shots); onStop = (opts && opts.onStop) || null;
     on = true; was = { speed: S.st.speed, running: S.st.running, pos: camera.position.clone(), tgt: controls.target.clone(), labels: W.labels.visible, fov: camera.fov };
     S.st.running = true; S.st.speed = Math.min(was.speed, 2); // close to real time, so machines move at a believable pace
     B.ui.followObj(null); controls.enabled = false; W.labels.visible = false; A.showTags(false);
@@ -76,7 +79,9 @@
   function stop() {
     if (!on) return;
     on = false; cutting = false;
-    if (i >= 0 && SHOTS[i].end) SHOTS[i].end();
+    if (i >= 0 && list[i] && list[i].end) list[i].end();
+    if (onStop) { const f = onStop; onStop = null; f(); }
+    list = SHOTS; loop = true;
     B.env.setLight(null);
     S.st.speed = was.speed; S.st.running = was.running; W.labels.visible = was.labels; A.showTags(true);
     camera.fov = was.fov; camera.updateProjectionMatrix();
@@ -86,7 +91,7 @@
   }
   B.hooks.frame.push((dt) => {
     if (!on) return;
-    const s = SHOTS[i];
+    const s = list[i];
     if (!cutting) t += dt;
     upd(Math.min(1, t / s.dur), dt);
     // moves along a path are exact; shots that follow something glide after it, with a slight hand-held drift
@@ -95,7 +100,7 @@
     camera.position.lerp(P, k); look.lerp(L, first ? 1 : s.soft ? 1 - Math.exp(-dt * 5) : 1);
     camera.lookAt(look); controls.target.copy(look); first = false;
     if ((capT += dt) > 1 && !cutting) { capT = 0; $('cnTitle').textContent = title(s); $('cnLine').textContent = s.line(); }
-    if (t >= s.dur - 0.38 && !cutting) cut(i + 1);
+    if (t >= s.dur - 0.38 && !cutting) cut(i + 1); // past the last shot of a film that plays once, this ends it
     if (hotT > 0 && (hotT -= dt) <= 0) ui.classList.remove('hot');
   });
   addEventListener('pointermove', () => { if (on) { hotT = 2.5; ui.classList.add('hot'); } });
@@ -103,6 +108,6 @@
   $('cnExit').addEventListener('click', stop);
   document.addEventListener('keydown', (e) => { if (!on) return; if (e.key === 'Escape') stop(); else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); cut(i + 1); } });
   $('views').insertAdjacentHTML('beforeend', '<button class="vbtn" id="vCinema" title="Sit back: the camera plays the warehouse shot by shot">Cinema</button>');
-  $('vCinema').addEventListener('click', start);
-  B.cinema = { start, stop, next: () => cut(i + 1), active: () => on, shot: () => i, shots: SHOTS, jump: (k) => begin(k) };
+  $('vCinema').addEventListener('click', () => start());
+  B.cinema = { P, L, start, stop, next: () => cut(i + 1), active: () => on, shot: () => i, shots: SHOTS, jump: (k) => begin(k) };
 })();

@@ -24,8 +24,8 @@
     const mkLeg = (side) => {
       const leg = seg(0.083 * gth, 0.064 * gth, thighL, pants); leg.position.set(side * hipW, legH, 0);
       const knee = seg(0.062 * gth, 0.046 * gth, shinL, pants); knee.position.y = -thighL;
-      const shoe = soft(part(new T.BoxGeometry(0.105 * gth, 0.09 * s, 0.2 * s), boot)); shoe.position.set(0, -shinL - 0.005 * s, 0.035 * s);
-      const toe = soft(part(new T.SphereGeometry(0.056 * gth, 10, 6), boot)); toe.scale.set(0.94, 0.8, 1.5); toe.position.set(0, -shinL - 0.008 * s, 0.13 * s);
+      const shoe = soft(part(new T.SphereGeometry(0.06 * gth, 14, 10), boot, { roughness: 0.55 })); shoe.scale.set(0.95, 0.78, 2.15); shoe.position.set(0, -shinL - 0.004 * s, 0.05 * s);
+      const toe = soft(part(new T.SphereGeometry(0.052 * gth, 10, 8), boot, { roughness: 0.55 })); toe.scale.set(1, 1.1, 1.15); toe.position.set(0, -shinL + 0.018 * s, 0);
       knee.add(shoe, toe); leg.add(knee); leg.userData.knee = knee; body.add(leg);
       return leg;
     };
@@ -37,15 +37,17 @@
     const head = part(new T.SphereGeometry(0.108 * s, 18, 14), skin); head.scale.set(0.93, 1.1, 1); head.position.y = hy;
     const hair = soft(part(new T.SphereGeometry(0.113 * s, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), o.hair || '#1b1512', { roughness: 0.9 })); hair.scale.set(0.95, 1.08, 1.02); hair.rotation.x = -0.55; hair.position.y = hy + 0.004;
     body.add(torso, pelvis, neck, head, hair);
-    // short sleeves: the arm is skin, with the shirt over the shoulder and upper arm
+    // long sleeves down to the wrist
     const aw = Math.min(gth, 1.25), shoulderY = legH + torsoH * 0.86, armX = 0.205 * gth + 0.04;
     const mkArm = (side) => {
-      const up = seg(0.047 * aw, 0.04 * aw, 0.3 * s, skin, true); up.position.set(side * armX, shoulderY, 0);
+      const up = seg(0.05 * aw, 0.043 * aw, 0.3 * s, top, true); up.position.set(side * armX, shoulderY, 0);
       const sleeve = soft(part(new T.CylinderGeometry(0.058 * aw, 0.054 * aw, 0.17 * s, 10), top)); sleeve.position.y = -0.085 * s;
       const cap = soft(part(new T.SphereGeometry(0.062 * aw, 10, 8), top));
-      const fore = seg(0.039 * aw, 0.031 * aw, 0.26 * s, skin, true); fore.position.y = -0.3 * s;
-      const hand = soft(part(new T.SphereGeometry(0.043 * s, 10, 8), skin)); hand.scale.set(0.75, 1.2, 0.55); hand.position.y = -0.295 * s;
-      fore.add(hand); up.add(sleeve, cap, fore); up.userData.elbow = fore; body.add(up);
+      const fore = seg(0.043 * aw, 0.035 * aw, 0.26 * s, top, true); fore.position.y = -0.3 * s;
+      const hand = soft(part(new T.SphereGeometry(0.043 * s, 10, 8), skin)); hand.scale.set(0.78, 1.25, 0.5); hand.position.y = -0.3 * s;
+      const thumb = soft(part(new T.SphereGeometry(0.017 * s, 8, 6), skin)); thumb.scale.set(0.9, 1.6, 0.9); thumb.position.set(-side * 0.012 * s, -0.285 * s, 0.03 * s);
+      const cuff = soft(part(new T.CylinderGeometry(0.037 * aw, 0.037 * aw, 0.03 * s, 10), top)); cuff.position.y = -0.25 * s;
+      fore.add(hand, thumb, cuff); up.add(sleeve, cap, fore); up.userData.elbow = fore; body.add(up);
       return up;
     };
     const armL = mkArm(-1), armR = mkArm(1);

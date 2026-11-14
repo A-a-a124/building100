@@ -14,25 +14,29 @@
     const d = Math.hypot(dx, dz);
     if (d < 1e-3) return false;
     dx /= d; dz /= d;
-    let why = '';
+    let why = '', hold = false, person = false;
     if (opts.giveWay) for (const g of S.forklifts) {
       if (g === f) continue;
       const ox = g.x - f.x, oz = g.z - f.z, dist = Math.hypot(ox, oz);
-      if (dist > 0.01 && dist < 3.4 && (ox * dx + oz * dz) / dist > 0.55) {
+      if (dist > 0.01 && dist < 3.8 && (ox * dx + oz * dz) / dist > 0.55) {
         const gMoving = g.path && g.path.length && !g.lift;
-        if (!gMoving || f.n > g.n) { why = 'Giving way to forklift ' + g.n; break; }
+        // traffic keeps right, so a forklift coming the other way passes alongside and nobody has to stop
+        if (gMoving) { const q = g.path[0], qx = q.x - g.x, qz = q.z - g.z, ql = Math.hypot(qx, qz) || 1; if ((qx * dx + qz * dz) / ql < -0.7) continue; }
+        if (!gMoving || f.n > g.n) { why = 'Giving way to forklift ' + g.n; hold = !!g.lift; break; }
       }
     }
     if (!why && opts.yieldPeople) for (const a of B.actors.list) {
       if (a.kind !== 'person') continue;
       const ox = a.x - f.x, oz = a.z - f.z, dist = Math.hypot(ox, oz);
-      if (dist > 0.01 && dist < 2.8 && (ox * dx + oz * dz) / dist > 0.45) { why = 'Stopped for ' + (a.anon ? 'a worker' : a.name); break; }
+      const ahead = ox * dx + oz * dz; // only someone actually in the way: up to 4.6 m ahead and within 1.5 m of the line of travel
+      if (dist > 0.01 && ahead > 0 && ahead < 4.6 && Math.abs(ox * dz - oz * dx) < 1.5) { why = 'Stopped for ' + (a.anon ? 'a worker' : a.name); person = true; break; }
     }
     if (why) {
       if (!f.yieldWhy) S.st.yields++;
       f.yieldWhy = why;
       f.waitT = (f.waitT || 0) + dt;
-      if (f.waitT > 5) { f.waitT = -2.5; f.yieldWhy = ''; return false; }
+      // wait as long as it takes for a lift to finish or a person to move on; the long limits only break a stand-off
+      if (f.waitT > (hold ? 60 : person ? 30 : 12)) { f.waitT = -2.5; f.yieldWhy = ''; return false; }
       return true;
     }
     f.yieldWhy = ''; f.waitT = 0;
@@ -59,7 +63,7 @@
   function zoneAt(x, z) { const zn = B.ZONES.find((q) => x >= q.x[0] && x <= q.x[1] && z >= q.z[0] && z <= q.z[1]); return zn ? zn.name : 'the main floor'; }
   function checkNearMisses() {
     for (const f of S.forklifts) {
-      if (!f.path || !f.path.length || f.lift) continue;
+      if (!f.path || !f.path.length || f.lift || f.yieldWhy) continue; // a forklift that has already stopped for someone is not a near miss
       for (const a of B.actors.list) {
         if (a.kind !== 'person' || Math.hypot(a.x - f.x, a.z - f.z) > 1.5) continue;
         const key = f.n + '|' + a.id;
