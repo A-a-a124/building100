@@ -99,5 +99,6 @@
   document.getElementById('views').insertAdjacentHTML('beforeend', '<button class="vbtn" id="vDrive" title="Drive a forklift with the keyboard">Drive a forklift</button>');
   document.getElementById('vDrive').addEventListener('click', () => (D.active ? stop() : start()));
   Object.assign(D, { start, stop });
+  D.start = start; D.stop = stop;
   B.drive = D;
 })();

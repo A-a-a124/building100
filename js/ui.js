@@ -339,8 +339,8 @@
     ['yard', 'YARD', 'Open storage yard', 'Line pipe, cable drums, steel and containers outside. Drone D2 surveys the yard from 16 m.'],
     ['dsp', 'DSP', 'Shipping and issue', 'Forklifts gather the pallets for each issue order in front of a door, then a truck loads them.'],
     // the operations tools, each opened in the Data & analysis panel
+    ['overview', null, 'Supervisor\'s experience', 'A short film: Ghazi checks the twin, the cameras flag two workers, he walks over and each problem is put right on the spot.'],
     ['overview', null, 'Safety Watch', 'Cameras cover the floor and check every position against the walkways, the hazmat cage and the forklifts. See who, what, where and when, jump to the evidence, and test a fix. The detections are simulated.', 'watch'],
-    ['overview', null, 'Be the supervisor', 'Three minutes in charge: trucks bunch up, forklifts fail, cameras flag people. Every decision changes the live twin, and you get a scorecard.', 'supervisor'],
     ['top', null, 'Change the layout', 'Draw a walkway or drag a double rack row with the mouse. The forklifts use the new layout straight away.', 'layout'],
     ['overview', null, 'Look ahead', 'The twin runs the next 8 hours from the exact state of the warehouse and warns about queues, full rows and busy forklifts before they happen.', 'predict'],
     ['overview', null, 'Best setup', 'It tries every combination of fleet, slotting, picking and charging, and shows the winner with the yearly saving.', 'optimize'],
@@ -364,6 +364,7 @@
   const DWELL = 9;
   function showTour(i) {
     tourI = Math.max(0, Math.min(TOUR.length - 1, i));
+    if (document.body.classList.contains('formal') && TOUR[tourI][2] === 'Drive and train') { const k = i >= tourI ? tourI + 1 : tourI - 1; if (k >= 0 && k < TOUR.length) return showTour(k); }
     tourT = 0;
     const [view, zone, title, text] = TOUR[tourI];
     $('tour').hidden = false;
