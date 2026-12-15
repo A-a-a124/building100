@@ -105,14 +105,14 @@
     const g = groups.find((q) => q.id === id), f = FIX[id];
     if (!g || !f) return;
     Object.assign(g, { x0: f.x0, x1: f.x1, z0: f.z0, z1: f.z1, where: f.where, moved: true });
-    if (B.audit) B.audit.record({ action: 'Hazmat moved', code: 'HAZ', mat: '', name: g.name, qty: '', by: 'Supervisor', ref: 'To ' + f.where });
+    if (B.audit) B.audit.record({ action: 'Chemical moved', code: 'HAZ', mat: '', name: g.name, qty: '', by: 'Supervisor', ref: 'To ' + f.where });
     draw(); B.tools.refresh();
     B.tools.toast(g.name + ' moved to the ' + f.where.toLowerCase());
   }
 
   function render(el) {
     const v = violations();
-    el.innerHTML = `<h4>Hazardous materials rules</h4><p>The cage is checked against segregation rules for incompatible materials. Each storage group is one bund or rack; the check measures the clear gap between them.</p>
+    el.innerHTML = `<h4>Chemical storage rules</h4><p>The chemical store is checked against segregation rules for incompatible materials. Each storage group is one bund or rack; the check measures the clear gap between them.</p>
       <div class="row2"><div class="stat"><b style="color:${v.length ? 'var(--bad)' : 'var(--ok)'}">${v.length}</b><small>rule breaches</small></div><div class="stat"><b>${groups.length}</b><small>storage groups checked</small></div></div>
       ${v.map((q) => `<div class="card hzv"><b>${P.esc(q.a.name)} and ${P.esc(q.b.name)}</b><p><span>${q.d.toFixed(1)} m apart, the rule needs ${q.need} m.</span> <span>${P.esc(q.why)}</span></p>
         <div class="btnrow">${[q.a, q.b].filter((g) => FIX[g.id] && !g.moved).map((g) => '<button class="btn primary" data-fix="' + g.id + '">Move ' + P.esc(g.name) + ' to the ' + P.esc(FIX[g.id].where.toLowerCase()) + '</button>').join('')}<button class="btn" data-look="1">Show in 3D</button></div></div>`).join('') ||
@@ -129,6 +129,6 @@
   css.textContent = '.hzv { border-color: var(--bad) !important; display: grid; gap: 6px; } .hzv p { margin: 0; }';
   document.head.appendChild(css);
   draw();
-  B.tools.add({ id: 'hazmat', label: 'Hazmat', render });
+  B.tools.add({ id: 'hazmat', label: 'Chemicals', render });
   B.hazmat = { violations, groups: () => groups, CLASS, fix, redraw: draw, spills, cabinet, warn };
 })();

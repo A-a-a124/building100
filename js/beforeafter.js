@@ -17,7 +17,7 @@
       { name: 'Forklift driving a year', unit: 'km', before: (picks * 2 * plan.before) / 1000, after: (picks * 2 * plan.after) / 1000, d: 0, how: 'Fewer metres per pick' },
       { name: 'Cost of keeping frozen stock', unit: 'SAR/yr', before: st.holdFrozen, after: 0, d: 0, money: true, how: 'Pallets not moved for a year sold, returned or written off' },
       { name: 'Free pallet positions', unit: '', before: B.SLOTS.length - B.occupiedCount(), after: B.SLOTS.length - B.occupiedCount() + st.frozenPallets, d: 0, up: true, how: 'Space freed by clearing frozen stock' },
-      { name: 'Hazmat storage breaches', unit: '', before: B.hazmat.violations().length, after: 0, d: 0, how: 'Incompatible materials moved apart (Hazmat tab)' },
+      { name: 'Chemical storage breaches', unit: '', before: B.hazmat.violations().length, after: 0, d: 0, how: 'Incompatible materials moved apart (Chemicals tab)' },
       { name: 'Stock record accuracy', unit: '%', before: 95, after: acc != null ? acc * 100 : 98.5, d: 1, up: true, how: acc != null ? 'Daily cycle counts (measured in the Cycle count tab); 95% is typical with one yearly stock-take' : 'Daily cycle counts (target); 95% is typical with one yearly stock-take' },
       { name: 'Forklift breakdowns a year', unit: '', before: pm ? (S.forklifts.length * 4800) / 400 : 0, after: pm ? (S.forklifts.length * 4800) / 400 / 2.5 : 0, d: 0, how: 'Preventive maintenance plan' },
     ];

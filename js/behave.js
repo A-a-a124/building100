@@ -92,7 +92,7 @@
     dock.forEach((q) => { if (!q.active) { q.reversing = false; detach(q); q.cyc = -1; const d = q.door; q.mesh.position.set(d.x + 3.2, 0, d.z + d.dir * 3.8); } });
   }
 
-  // ---------- rest area between the small parts store and the hazmat cage ----------
+  // ---------- rest area between the small parts store and the chemical store ----------
   const REST = { x: 52, z: 0 };
   (function restArea() {
     const g = new T.Group();

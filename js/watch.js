@@ -13,7 +13,7 @@
     phone: { name: 'Phone use while moving', points: 3, color: '#ff8a1f' },
     speed: { name: 'Forklift over the speed limit', points: 4, color: '#ff5a3c' },
     close: { name: 'Person and forklift too close', points: 5, color: '#ff5a3c' },
-    hazmat: { name: 'Entered the hazmat cage without a permit', points: 6, color: '#ff3b30' },
+    hazmat: { name: 'Entered the chemical store without a permit', points: 6, color: '#ff3b30' },
     exit: { name: 'Fire exit blocked', points: 6, color: '#ff3b30' },
     forks: { name: 'Standing under raised forks', points: 8, color: '#ff1f4b' },
   };
@@ -62,7 +62,7 @@
     ['CAM-05', 'Office and chargers', [-8, 9, -24.5], [2, 0, -33]],
     ['CAM-06', 'East walkway north', [47, 9, -32], [44, 0, -10]],
     ['CAM-07', 'East walkway south', [47, 9, 32], [44, 0, 8]],
-    ['CAM-08', 'Hazmat cage gate', [44, 9, 3], [54, 0, 16]],
+    ['CAM-08', 'Chemical store gate', [44, 9, 3], [54, 0, 16]],
     ['CAM-09', 'Shipping lanes east', [38, 9, 28], [20, 0, 33]],
     ['CAM-10', 'Shipping lanes west', [-24, 9, 28], [0, 0, 33]],
     ['CAM-11', 'West lane and pipe yard', [-39, 9, 27], [-37, 0, -2]],
@@ -198,7 +198,7 @@
       } else if (roll < 0.5) { if (R() < factor('helmet')) stage_(a, 'helmet', 150 + R() * 200); }
       else if (roll < 0.66) { if (R() < factor('vest')) stage_(a, 'vest', 150 + R() * 200); }
       else if (roll < 0.86) { if (R() < factor('phone')) stage_(a, 'phone', 60 + R() * 80); }
-      else if (roll < 0.94) { // into the hazmat cage through the gate, without a permit
+      else if (roll < 0.94) { // into the chemical store through the gate, without a permit
         if (R() < factor('hazmat') && a.x > 40) detour(a, [{ x: 46, z: 8 }, { x: 50.5, z: 9 }, { x: 46, z: 8 }]);
       } else { // next to a forklift whose forks are up
         const f = S.forklifts.find((q) => q.lift && q.carY > 1.2 && Math.hypot(q.x - a.x, q.z - a.z) < 26);

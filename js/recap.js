@@ -65,7 +65,7 @@
     const tickets = B.watch ? B.watch.open.length : 0, down = S.forklifts.filter((f) => f.down), haz = B.hazmat ? B.hazmat.violations().length : 0, exits = B.watch ? B.watch.blocked.length : 0, gate = (S.gate || []).length;
     if (tickets) out.push([tickets + ' safety ticket' + (tickets > 1 ? 's' : '') + ' waiting to be closed', () => B.tools.open('watch')]);
     if (exits) out.push([exits + ' fire exit' + (exits > 1 ? 's' : '') + ' blocked', () => B.tools.open('watch')]);
-    if (haz) out.push([haz + ' hazmat storage breach' + (haz > 1 ? 'es' : ''), () => B.tools.open('hazmat')]);
+    if (haz) out.push([haz + ' chemical storage breach' + (haz > 1 ? 'es' : ''), () => B.tools.open('hazmat')]);
     down.forEach((f) => out.push(['Forklift ' + f.n + ' out of service: ' + f.down.why, () => B.ui.followObj(f)]));
     if (gate) out.push([gate + ' truck' + (gate > 1 ? 's' : '') + ' waiting at the gate', () => B.tools.open('carriers')]);
     if (B.weather && B.weather.state.dust) out.push(['Dust storm in progress', () => B.ui.setView('yard')]);

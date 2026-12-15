@@ -7,7 +7,7 @@
   let f = null, v = 0, demo = null, goal = null, carried = false, t0 = 0;
   const D = { active: false, delivered: false, best: null };
 
-  // places a forklift cannot drive into: rack rows, shelving, hazmat cage, office, pipe racks
+  // places a forklift cannot drive into: rack rows, shelving, chemical store, office, pipe racks
   const blocks = [];
   RACK.rows.forEach((r) => blocks.push([RACK.x0 - 0.3, r.z - RACK.depth / 2 - 0.3, RACK.x0 + RACK.bays * RACK.bayW + 0.3, r.z + RACK.depth / 2 + 0.3]));
   ['SHELF', 'HAZ', 'OFF', 'PIPE'].forEach((id) => { const z = B.zoneById(id); blocks.push([z.x[0], z.z[0], z.x[1], z.z[1]]); });

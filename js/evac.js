@@ -10,7 +10,7 @@
   ];
   const POINTS = [{ id: 'Assembly point A', x: -10, z: -60 }, { id: 'Assembly point B', x: -92, z: 4 }, { id: 'Assembly point C', x: 58, z: 60 }];
   const FIRES = {
-    haz: { name: 'Fire in the hazardous materials cage', x: 58, z: 22, r: 26 },
+    haz: { name: 'Fire in the chemical store', x: 58, z: 22, r: 26 },
     chg: { name: 'Battery fire at the forklift chargers', x: 8, z: -35, r: 16 },
   };
   let scenario = 'haz', drill = null, last = null;

@@ -21,7 +21,7 @@
     $('details').innerHTML =
       '<h2>Details</h2><div class="card"><h3>Click anything in the 3D view</h3>' +
       '<p class="empty">Pick a pallet, a zone or a forklift to see what it holds: material number, quantity, location and how recently it moved.</p>' +
-      '<dl class="kv"><dt>Footprint</dt><dd>138 x 80 m, 12 m clear height, plus an open yard</dd><dt>Pallet positions</dt><dd>' + fmt(B.SLOTS.length) + ' in ' + B.RACK.rows.length + ' rows</dd><dt>On the floor</dt><dd>5 forklifts, 2 drones and 8 people</dd>' +
+      '<dl class="kv"><dt>Footprint</dt><dd>138 x 80 m, 12 m clear height, plus an open yard</dd><dt>Pallet positions</dt><dd>' + fmt(B.SLOTS.length) + ' in ' + B.RACK.rows.length + ' rows</dd><dt>On the floor</dt><dd>' + B.sim.forklifts.length + ' forklifts' + (B.droneAddon && B.droneAddon.on() ? ', 2 drones' : '') + ' and 8 people</dd>' +
       '<dt>Dock doors</dt><dd>4 inbound (north), 4 outbound (south)</dd></dl></div>';
   };
 
@@ -129,7 +129,7 @@
     const r = B.search(q);
     const out = [];
     const nq = q.trim().toLowerCase();
-    const people = B.actors.list.filter((a) => !a.anon && (a.name.toLowerCase().includes(nq) || a.role.toLowerCase().includes(nq)));
+    const people = B.actors.list.filter((a) => !a.anon && a.mesh.visible !== false && (a.name.toLowerCase().includes(nq) || a.role.toLowerCase().includes(nq)));
     if (people.length) out.push('<div class="res"><b>People and drones</b><div class="locs">' + people.map((a) => '<button class="loc" data-actor="' + a.id + '">' + esc(a.name) + '</button>').join('') + '</div></div>');
     if (r.slots.length) {
       out.push('<div class="res"><b>Locations starting with <span class="code">' + esc(q.toUpperCase()) + '</span></b><div class="locs">' + r.slots.slice(0, 40).map(locBtn).join('') + '</div></div>');

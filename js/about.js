@@ -24,9 +24,14 @@
       ]],
       ['Safety Watch', [
         ['Detections', 'Every event is simulated, not a record of real people. Positions are checked live; habits that make the events happen are set numbers', 'model', 'A real system would feed the same screen from cameras'],
-        ['Rules and points', 'Path 2, vest 2, helmet 3, phone 3, overspeed 4 (limit 14 km/h), close call 5, hazmat entry 6, blocked exit 6, under raised forks 8', 'model', ''],
+        ['Rules and points', 'Path 2, vest 2, helmet 3, phone 3, overspeed 4 (limit 14 km/h), close call 5, chemical store entry 6, blocked exit 6, under raised forks 8', 'model', ''],
         ['Fixes', 'Each applied fix cuts its violation type by about 70%', 'model', 'A planning figure, to be measured on site'],
         ['Worker pace', 'Walking pace varies 12% either way; drivers 86% to 110% by experience', 'model', ''],
+      ]],
+      ['Drone add-on', [
+        ['Off at the start', 'The warehouse runs without drones; Tools, then Add drones, brings in D1 (high rack levels) and D2 (yard survey)', 'model', ''],
+        ['Count times', 'Team at height from a lift 120 s a location, team at floor level 50 s, drone 15 s; yard survey 3 h on foot, 12 min by drone', 'ind', 'Typical figures, to be measured on site'],
+        ['Accuracy and cost', 'Counts at height 97.5% by hand, 99.5% by drone; indoor drone with dock SAR 120,000, yard drone SAR 40,000, SAR 15,000 a year to run; a count at height costs a counter plus a forklift with driver', 'sample', ''],
       ]],
       ['Flow and people', [
         ['Arrivals', fmt(r.trucks, 1) + ' trucks and ' + fmt(r.orders, 1) + ' issue orders an hour (' + r.name + ' workload), lower on the evening and night shifts', 'model', 'Replay a day with your own receipts and issues'],
@@ -41,7 +46,7 @@
       ]],
       ['Rules and standards', [
         ['Oxygen and fuel gas cylinders', '6.1 m apart or a 1.5 m fire wall', 'std', 'OSHA 29 CFR 1910.253'],
-        ['Other hazmat segregation', 'Oxidisers 3 m from flammables; acids 5 m from hypochlorite', 'std', 'Based on the UK HSE HSG71 segregation table'],
+        ['Other chemical segregation', 'Oxidisers 3 m from flammables; acids 5 m from hypochlorite', 'std', 'Based on the UK HSE HSG71 segregation table'],
         ['Midday work ban', 'No outdoor work under the sun 12:00-15:00 in summer', 'std', 'Saudi Ministry of Human Resources summer rule (15 June to 15 September)'],
         ['Stock record accuracy', '95% with one yearly stock-take', 'ind', 'Used as the "before" figure in Before / after'],
       ]],

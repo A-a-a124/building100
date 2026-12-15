@@ -22,7 +22,7 @@
     const other = st.below.filter((r) => !r.critical);
     if (other.length) out.push({ key: 'below', level: 'warn', text: other.length + ' materials below their minimum level', sub: 'See the planner list below with the quantities needed.', act: 'Planner list', go: () => { const e = document.getElementById('reorder'); if (e) e.scrollIntoView({ behavior: 'smooth' }); } });
     if (st.frozenPallets) out.push({ key: 'frozen', level: 'warn', text: fmt(st.frozenPallets) + ' pallets have not moved for over a year', sub: B.stock.sar(st.frozen) + ' of stock is frozen in the racks.', act: 'Stock value', go: () => B.tools.open('value') });
-    B.hazmat.violations().forEach((v) => out.push({ key: 'haz' + v.a.id + v.b.id, level: 'bad', text: 'Hazmat: ' + v.a.name + ' too close to ' + v.b.name, sub: v.d.toFixed(1) + ' m apart, the rule needs ' + v.need + ' m.', act: 'Fix it', go: () => B.tools.open('hazmat') }));
+    B.hazmat.violations().forEach((v) => out.push({ key: 'haz' + v.a.id + v.b.id, level: 'bad', text: 'Chemical store: ' + v.a.name + ' too close to ' + v.b.name, sub: v.d.toFixed(1) + ' m apart, the rule needs ' + v.need + ' m.', act: 'Fix it', go: () => B.tools.open('hazmat') }));
     if (S.pendingOrders.length >= 4) out.push({ key: 'backlog', level: 'warn', text: S.pendingOrders.length + ' issue orders waiting for a free dock door', sub: 'Shipping is the bottleneck right now.', act: 'Show shipping', go: () => B.ui.focusZone('DSP') });
     const hourAgo = nearHist.find((h) => h.t >= S.st.t - 3600), recent = hourAgo ? S.st.nearMiss - hourAgo.n : 0;
     if (recent >= 3) out.push({ key: 'near', level: 'warn', text: recent + ' near misses in the last hour', sub: 'Forklifts and people are crossing too closely.', act: 'Safety', go: () => B.tools.open('safety') });
@@ -44,7 +44,7 @@
       ['fl', 'Check that every forklift has a signed pre-use checklist (' + S.forklifts.length + ' forklifts)'],
       st.belowCritical.length && ['crit', 'Notify the materials planner today: ' + st.belowCritical.length + ' critical spares below minimum'],
       other && ['po', 'Send the below-minimum list (' + other + ' materials) to the materials planner'],
-      haz && ['haz', 'Fix ' + haz + ' hazmat segregation breaches in the cage'],
+      haz && ['haz', 'Fix ' + haz + ' chemical storage breaches'],
       ['qc', 'Decide on the deliveries on hold in Quality Inspection'],
       c && ['count', 'Complete today\'s cycle count: ' + c.total + ' locations'],
       st.frozenPallets && ['frz', 'Select 10 frozen pallets for the disposal review board'],

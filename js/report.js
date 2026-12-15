@@ -20,7 +20,7 @@
     if (st.frozenPallets) out.push(['Clear frozen stock', 'Review the ' + fmt(st.frozenPallets) + ' pallets that have not moved for a year (' + B.stock.sar(st.frozen) + ', costing ' + B.stock.sar(st.holdFrozen) + ' a year to keep). Disposing of or returning half of them frees ' + fmt(st.frozenPallets / 2) + ' pallet positions (' + fmt((st.frozenPallets / 2 / cap) * 100, 1) + '% of the racking).']);
     if (st.below.length) out.push(['Report below-minimum stock to the planner', 'Send the materials planner the list of ' + st.below.length + ' materials below minimum, ' + st.belowCritical.length + ' of them critical spares (about ' + B.stock.sar(f.reorder) + ' to bring them back to maximum).']);
     if (f.cut > 3) out.push(['Re-slot fast movers', 'Moving the most-picked materials next to the shipping doors cuts the average pick trip from ' + fmt(f.plan.before, 0) + ' m to ' + fmt(f.plan.after, 0) + ' m (' + fmt(f.cut, 0) + '% less driving).']);
-    if (f.haz.length) out.push(['Fix hazmat segregation', f.haz.length + ' storage rule breaches in the cage, for example ' + f.haz[0].a.name + ' only ' + f.haz[0].d.toFixed(1) + ' m from ' + f.haz[0].b.name + ' (needs ' + f.haz[0].need + ' m).']);
+    if (f.haz.length) out.push(['Fix chemical segregation', f.haz.length + ' storage rule breaches in the chemical store, for example ' + f.haz[0].a.name + ' only ' + f.haz[0].d.toFixed(1) + ' m from ' + f.haz[0].b.name + ' (needs ' + f.haz[0].need + ' m).']);
     if (S.st.nearMiss) out.push(['Keep people and forklifts apart', fmt(S.st.nearMiss) + ' near misses were recorded. Mark pedestrian walkways in the busiest areas and keep "forklifts stop for people" switched on.']);
     if (!f.drill) out.push(['Run an evacuation drill', 'No drill has been recorded this month. The model expects the building to clear in ' + fmt(Math.max(...B.evac.expected().map((q) => q.t)) / 60, 1) + ' minutes.']);
     else if (f.drill.t > 180) out.push(['Shorten evacuation time', 'The last drill took ' + fmt(f.drill.t / 60, 1) + ' minutes, over the 3 minute target. Add an exit or keep aisles to the exits clear.']);
@@ -60,7 +60,7 @@
     <div class="two"><div><h2>Stock by class</h2><table><thead><tr><th>Class</th><th class="n">Materials</th><th class="n">Value</th><th class="n">Frozen</th></tr></thead><tbody>${abc}</tbody></table></div>
       <div><h2>Biggest frozen stock</h2><table><tbody>${frozen || '<tr><td>None</td></tr>'}</tbody></table></div></div>
     <div class="two"><div><h2>Open alerts</h2><ul>${al}</ul></div>
-      <div><h2>Safety</h2><ul><li>${fmt(S.st.nearMiss)} near misses, ${fmt(S.st.yields)} times a forklift stopped or gave way.</li><li>Hazmat rule breaches: ${f.haz.length}.</li>
+      <div><h2>Safety</h2><ul><li>${fmt(S.st.nearMiss)} near misses, ${fmt(S.st.yields)} times a forklift stopped or gave way.</li><li>Chemical storage breaches: ${f.haz.length}.</li>
       <li>Forklift breakdowns: ${B.maint ? B.maint.stats.breakdowns : 0}, ${fmt(B.maint ? B.maint.stats.downH : 0, 1)} forklift hours lost.</li>
       <li>${f.drill ? 'Last evacuation drill: building clear in ' + fmt(f.drill.t / 60, 1) + ' min (' + esc(f.drill.fire) + ').' : 'No evacuation drill this month.'}</li></ul></div></div>
     <p class="foot">Monthly flows are projected from ${fmt(f.hrs, 1)} simulated hours (two shifts, 26 working days). Stock values use the loaded prices, or sample prices when none were loaded.</p>`;

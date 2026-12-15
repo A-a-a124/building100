@@ -18,8 +18,9 @@
     const per = Math.ceil(due.length / 5), shelf = Math.round(SHELF_BINS / 13 / 5);
     const days = DAYS.map((name, k) => {
       const list = due.slice(k * per, (k + 1) * per);
-      const drone = list.filter((s) => s.level >= 3), team = list.filter((s) => s.level < 3);
-      return { name, list, drone: drone.length, team: team.length + shelf, shelf, yard: k === 4, droneMin: (drone.length * DRONE_S) / 60, teamH: ((team.length + shelf) * TEAM_S) / 3600 };
+      // without the drone add-on the team counts the high levels too, from a lift, which takes longer
+      const fly = !B.droneAddon || B.droneAddon.on(), drone = fly ? list.filter((s) => s.level >= 3) : [], team = fly ? list.filter((s) => s.level < 3) : list, high = fly ? 0 : list.filter((s) => s.level >= 3).length;
+      return { name, list, drone: drone.length, team: team.length + shelf, shelf, yard: k === 4, droneMin: (drone.length * DRONE_S) / 60, teamH: ((team.length - high + shelf) * TEAM_S + high * 120) / 3600 };
     });
     const byClass = { A: 0, B: 0, C: 0 };
     due.forEach((s) => byClass[st.rows[s.item].abc]++);
@@ -40,6 +41,7 @@
 
   // drone D1 flies the high levels on today's list
   function sendDrone() {
+    if (B.droneAddon && !B.droneAddon.on()) return B.tools.toast('There are no drones yet: Tools, then Add drones.');
     const t = today(), d = B.actors.byId('d1');
     if (!t || !d) return;
     const R = B.RACK, groups = [];

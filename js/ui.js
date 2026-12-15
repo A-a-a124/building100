@@ -72,7 +72,7 @@
     { id: 'rack', name: 'Racking', pos: [-58, 24, 40], tgt: [2, 3, 0] },
     { id: 'aisle', name: 'In an aisle', pos: [-36, 2.6, -16.2], tgt: [16, 3.4, -16.2] },
     { id: 'pipe', name: 'Pipe yard', pos: [-88, 18, 34], tgt: [-54, 1, 15] },
-    { id: 'haz', name: 'Hazmat', pos: [34, 18, 52], tgt: [56, 0, 20] },
+    { id: 'haz', name: 'Chemical store', pos: [34, 18, 52], tgt: [56, 0, 20] },
     { id: 'dsp', name: 'Shipping', pos: [6, 20, 70], tgt: [6, 0, 34] },
     { id: 'yard', name: 'Open yard', pos: [58, 42, 78], tgt: [96, 0, 2] },
     { id: 'team', name: 'Team', pos: [4, 6.5, -23.2], tgt: [-9, 1, -32] },
@@ -326,45 +326,16 @@
   }
 
   // ---------- Guided tour ----------
-  const TOUR = [
-    ['overview', null, 'Building 19 from outside', 'A 138 x 80 m materials warehouse with an open storage yard beside it. Stock arrives through 4 doors on the north side and leaves through 4 on the south side.'],
-    ['rcv', 'RCV', 'Receiving', 'Inbound trucks back onto the doors and their pallets are unloaded into the staging lane. A door light turns red while the door is occupied.'],
-    [null, 'QC', 'Quality inspection', 'Material is checked against the delivery documents here. A green tag means accepted, red means on hold.'],
-    ['rack', 'RACK', 'Pallet racking', '14 rows, A to N, each with 24 bays on 5 levels. Forklifts handle the heavy pallets; colour shows the material category.'],
-    ['aisle', null, 'Inside an aisle', 'The operator view down an aisle. Watch for Drone D1 counting pallets here. Click any pallet to see its contents.'],
-    ['team', null, 'The team', 'People work alongside the forklifts: Mansour and Mohsen move light cartons, Nasser and Abdullah (trainee) work in the office, and Ghazi supervises the floor.'],
-    ['pipe', 'PIPE', 'Pipe yard', 'Cantilever racks hold bundles of 12 m pipe on three arm levels.'],
-    [null, 'SHELF', 'Small parts store', 'Bin shelving for small spares. Workers carry these cartons by hand to the shipping lanes.'],
-    ['haz', 'HAZ', 'Hazardous materials cage', 'A fenced cage with a containment floor. Drums are colour-coded by hazard class.'],
-    ['yard', 'YARD', 'Open storage yard', 'Line pipe, cable drums, steel and containers outside. Drone D2 surveys the yard from 16 m.'],
-    ['dsp', 'DSP', 'Shipping and issue', 'Forklifts gather the pallets for each issue order in front of a door, then a truck loads them.'],
-    // the operations tools, each opened in the Data & analysis panel
-    ['overview', null, 'Supervisor\'s experience', 'A short film: Ghazi checks the twin, the cameras flag two workers, he walks over and each problem is put right on the spot.'],
-    ['overview', null, 'Safety Watch', 'Cameras cover the floor and check every position against the walkways, the hazmat cage and the forklifts. See who, what, where and when, jump to the evidence, and test a fix. The detections are simulated.', 'watch'],
-    ['top', null, 'Change the layout', 'Draw a walkway or drag a double rack row with the mouse. The forklifts use the new layout straight away.', 'layout'],
-    ['overview', null, 'Look ahead', 'The twin runs the next 8 hours from the exact state of the warehouse and warns about queues, full rows and busy forklifts before they happen.', 'predict'],
-    ['overview', null, 'Best setup', 'It tries every combination of fleet, slotting, picking and charging, and shows the winner with the yearly saving.', 'optimize'],
-    ['overview', null, 'Alerts and the daily task list', 'The bell collects what needs attention: full rows, critical spares below minimum, hazmat breaches, broken forklifts, trucks waiting. It also builds the supervisor’s task list for the day.', 'alerts'],
-    ['overview', null, 'What the stock is worth', 'Value in riyals, ABC and XYZ classes, frozen stock that has not moved for a year, and what each pallet costs to keep.', 'value'],
-    ['rack', null, 'Who owns what', 'The warehouse stores for Aramco and other companies. Each company has its own block of racking, its fill rate and its monthly storage charge.', 'owners'],
-    ['rcv', null, 'Carriers and the gate', 'Every truck has a transport company and a booked slot. See who came on time, who was late, and how long trucks waited at the gate.', 'carriers'],
-    ['aisle', null, 'Cycle counts with drones', 'A few locations are counted every working day instead of one big stock-take. Drone D1 counts the high levels, the team the low ones.', 'count'],
-    ['overview', null, 'Demand forecast', 'Each material’s issues are forecast 12 weeks ahead, and the minimum and maximum levels can follow the forecast.', 'demand'],
-    ['overview', null, 'Fleet and weather', 'Forklifts break down and go for maintenance; dust storms ground the yard drone and slow the trucks. See what each costs.', 'fleet'],
-    ['haz', null, 'Hazmat rules and fire drills', 'Incompatible materials stored too close are flagged with a one-click fix. The Emergency tab runs a fire drill and times the evacuation.', 'hazmat'],
-    ['overview', null, 'Shift handover', 'At every shift change a summary pops up for the incoming shift: what was done, what is still open, and the open alerts.', 'handover'],
-    ['overview', null, 'Return on investment and the monthly report', 'Each improvement is costed from the model with its payback time, and one click builds the PDF report for management.', 'roi'],
-    ['overview', null, 'What if?', 'Close a dock door or a rack row, try a peak day or one forklift fewer, and watch the numbers change live.', 'whatif'],
-    ['overview', null, 'Before and after', 'Today against the warehouse with the improvements in place, on one printable page. The Present button in the header runs a three-minute show for management.', 'beforeafter'],
-    ['rack', null, 'Look inside and take a picture', 'Rack cutaway slices the racks at any row; Photo mode hides the interface and saves a picture; Copy view link shares this exact view.'],
-    ['overview', null, 'Drive and train', 'Drive a forklift with the keyboard, or start Training: six timed challenges that teach a new team member the warehouse.', 'training'],
-    ['overview', null, 'Your turn', 'Search for a material, scan a label, click the site map to jump around, or change the workload and forklifts at the bottom and watch the numbers respond.'],
-  ];
+  let TOUR = []; // the stops are set by tour.js
   let tourI = -1, tourT = 0;
   const DWELL = 9;
+  const leave = () => { const s = tourI >= 0 && TOUR[tourI]; if (s && s[6]) try { s[6](); } catch (e) {} };
   function showTour(i) {
+    leave();
+    const dir = i >= tourI ? 1 : -1;
     tourI = Math.max(0, Math.min(TOUR.length - 1, i));
-    if (document.body.classList.contains('formal') && TOUR[tourI][2] === 'Drive and train') { const k = i >= tourI ? tourI + 1 : tourI - 1; if (k >= 0 && k < TOUR.length) return showTour(k); }
+    // Formal view skips the game-like stops
+    if (document.body.classList.contains('formal') && TOUR[tourI][7]) { const k = tourI + dir; if (k >= 0 && k < TOUR.length) { const was = tourI; tourI = -1; return showTour(k + (k === was ? dir : 0)); } }
     tourT = 0;
     const [view, zone, title, text] = TOUR[tourI];
     $('tour').hidden = false;
@@ -378,9 +349,11 @@
     if (view) setView(view);
     const tab = TOUR[tourI][4], drawer = document.querySelector('.drawer');
     if (tab && B.tools) B.tools.open(tab); else if (drawer && !drawer.hidden) $('drawerClose').click();
+    if (TOUR[tourI][5]) try { TOUR[tourI][5](); } catch (e) {}
   }
-  function stopTour() { if (tourI < 0) return; tourI = -1; $('tour').hidden = true; const d = document.querySelector('.drawer'); if (d && !d.hidden) $('drawerClose').click(); }
-  $('tourBtn').addEventListener('click', () => { closeIntro(); showTour(0); });
+  function stopTour() { if (tourI < 0) return; leave(); tourI = -1; $('tour').hidden = true; const d = document.querySelector('.drawer'); if (d && !d.hidden) $('drawerClose').click(); }
+  $('tourBtn').addEventListener('click', () => { closeIntro(); tourI = -1; showTour(0); });
+  Object.assign(B.ui, { setTour: (l) => (TOUR = l), tourStops: () => TOUR, showTour, stopTour, tourAt: () => tourI });
   $('tourNext').addEventListener('click', () => (tourI === TOUR.length - 1 ? stopTour() : showTour(tourI + 1)));
   $('tourPrev').addEventListener('click', () => showTour(tourI - 1));
   $('tourClose').addEventListener('click', stopTour);

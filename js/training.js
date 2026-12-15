@@ -12,7 +12,7 @@
     { title: 'Find a gate valve', text: 'Use the search box to find "gate valve" and open one of its locations.', hint: 'Type gate valve in the search box on the left.', ok: () => lastSlot && lastSlot.item >= 0 && /gate valve/i.test(B.ITEMS[lastSlot.item].name) },
     { title: 'Go to a location', text: () => 'Open location ' + target.code + '. Location codes read row, bay, level, position.', hint: 'Type the code in the search box, or use Scan a label.', ok: () => lastSlot && lastSlot.code === target.code, setup: () => { target = B.SLOTS.filter((s) => s.item >= 0)[Math.floor(Math.random() * 2000)]; } },
     { title: 'Which row is fullest?', text: 'Open any location in the rack row that holds the most pallets.', hint: 'Colour the pallets or check the Zones list; rows A to N run front to back.', ok: () => lastSlot && lastSlot.letter === fullestRow() },
-    { title: 'Fix a hazmat breach', text: 'Find the hazmat storage breach and fix it.', hint: 'Open Alerts or Data & analysis, then Safety, then Hazmat.', ok: () => (startHaz ? B.hazmat.violations().length < startHaz : true), setup: () => { startHaz = B.hazmat.violations().length; } },
+    { title: 'Fix a chemical storage breach', text: 'Find the chemical storage breach and fix it.', hint: 'Open Alerts or Data & analysis, then Safety, then Chemicals.', ok: () => (startHaz ? B.hazmat.violations().length < startHaz : true), setup: () => { startHaz = B.hazmat.violations().length; } },
     { title: 'Walk to the shipping doors', text: 'Switch to Walk mode and walk to the shipping doors on the south side.', hint: 'Use the Walk mode button, then W to walk; the shipping doors are at the back.', ok: () => B.walk && B.walk.active && camera.position.z > 30 },
     { title: 'Drive a forklift', text: 'Use Drive a forklift and bring the practice pallet to the green square.', hint: 'Drive under the pallet, press Space, drive to the green square, press Space again.', ok: () => B.drive && B.drive.delivered },
   ];
@@ -58,7 +58,7 @@
 
   function render(el) {
     const best = +(store.get('b100.trainBest') || 0), total = results.reduce((n, r) => n + r.points, 0);
-    el.innerHTML = `<h4>Training mode</h4><p>Six short challenges that teach a new team member how to find things in Building 19: searching, location codes, reading the racks, hazmat rules, walking the floor and driving. Faster answers score more; a hint costs 15 points.</p>
+    el.innerHTML = `<h4>Training mode</h4><p>Six short challenges that teach a new team member how to find things in Building 19: searching, location codes, reading the racks, chemical storage rules, walking the floor and driving. Faster answers score more; a hint costs 15 points.</p>
       <div class="row2"><div class="stat"><b>${results.length ? total : '-'}</b><small>last score (out of ${CH.length * 100})</small></div><div class="stat"><b>${best || '-'}</b><small>best score in this browser</small></div></div>
       <div class="btnrow"><button class="btn primary" id="trGo">Start training</button></div>
       <ol style="margin:0;padding-inline-start:18px;font-size:13px;display:grid;gap:4px">${CH.map((c) => '<li>' + c.title + '</li>').join('')}</ol>

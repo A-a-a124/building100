@@ -68,7 +68,7 @@
     ctx.scale(ratio, ratio);
     const dot = (x, z, r, fill, ring) => { ctx.beginPath(); ctx.arc(px(x), pz(z), r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (ring) { ctx.strokeStyle = ring; ctx.lineWidth = 1; ctx.stroke(); } };
     S.trucks.forEach((t) => { ctx.fillStyle = '#9aa3ab'; ctx.fillRect(px(t.door.x) - 2, pz(t.mesh.position.z) - 4, 4, 8); });
-    B.actors.list.forEach((a) => (a.kind === 'drone' ? dot(a.x, a.z, 2.6, '#33c3ff', '#0b3d52') : dot(a.x, a.z, 2.2, '#ffffff', '#1a1a1a')));
+    B.actors.list.forEach((a) => (a.kind === 'drone' ? a.mesh.visible && dot(a.x, a.z, 2.6, '#33c3ff', '#0b3d52') : dot(a.x, a.z, 2.2, '#ffffff', '#1a1a1a')));
     S.forklifts.forEach((f) => dot(f.x, f.z, 3, f.down ? '#e5372b' : '#f2b31b', '#1a1300'));
     // camera: where it stands and where it looks
     const t = controls.target, c = camera.position;
