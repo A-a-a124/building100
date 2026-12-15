@@ -1,4 +1,4 @@
-/* Building 19 - Safety Watch: cameras on the floor, simulated AI detections checked against the live positions, walkways and the rules they enforce */
+/* Building 19 - Safety Watch: cameras on the floor, simulated camera detections checked against the live positions, walkways and the rules they enforce */
 (function () {
   const B = window.B100, S = B.sim, W = B.world, T = THREE, A = B.actors;
   const { renderer, scene, camera, stage } = B.three;

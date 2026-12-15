@@ -1,4 +1,4 @@
-/* Building 19 - ask the twin: type a question in plain English, get a live answer and fly to the place (fixed rules, no outside AI) */
+/* Building 19 - ask the twin: type a question in plain English, get a live answer and fly to the place (fixed rules, works offline) */
 (function () {
   const B = window.B100, S = B.sim, W = B.world, P = B.panel;
   const fmt = (n, d) => B.tools.fmt(n, d);
