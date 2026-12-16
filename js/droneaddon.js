@@ -35,6 +35,8 @@
     });
     pads.forEach((p) => (p.visible = on));
     if (P.renderTeam) P.renderTeam();
+    const th = $('team') && $('team').previousElementSibling; if (th) th.textContent = on ? 'Team and drones' : 'Team';
+    const ch = document.querySelector('#examples [data-ex="Drone"]'); if (ch) ch.hidden = !on;
     const det = $('details'); if (det && /Click anything/.test(det.textContent)) P.showWelcome();
     const b = $('vDrones'); if (b) { b.textContent = on ? 'Remove drones' : 'Add drones'; b.setAttribute('aria-pressed', on); }
     if (B.tools.isOpen('count')) B.tools.refresh();

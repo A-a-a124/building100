@@ -327,7 +327,7 @@
 
   // ---------- Guided tour ----------
   let TOUR = []; // the stops are set by tour.js
-  let tourI = -1, tourT = 0;
+  let tourI = -1, tourT = 0, tourName = '';
   const DWELL = 9;
   const leave = () => { const s = tourI >= 0 && TOUR[tourI]; if (s && s[6]) try { s[6](); } catch (e) {} };
   function showTour(i) {
@@ -339,7 +339,7 @@
     tourT = 0;
     const [view, zone, title, text] = TOUR[tourI];
     $('tour').hidden = false;
-    $('tourStep').textContent = 'Step ' + (tourI + 1) + ' of ' + TOUR.length;
+    $('tourStep').textContent = (tourName ? tourName + ' \u00b7 ' : '') + 'Step ' + (tourI + 1) + ' of ' + TOUR.length;
     $('tourTitle').textContent = title;
     $('tourText').textContent = text;
     $('tourNext').textContent = tourI === TOUR.length - 1 ? 'Finish' : 'Next';
@@ -352,8 +352,8 @@
     if (TOUR[tourI][5]) try { TOUR[tourI][5](); } catch (e) {}
   }
   function stopTour() { if (tourI < 0) return; leave(); tourI = -1; $('tour').hidden = true; const d = document.querySelector('.drawer'); if (d && !d.hidden) $('drawerClose').click(); }
-  $('tourBtn').addEventListener('click', () => { closeIntro(); tourI = -1; showTour(0); });
-  Object.assign(B.ui, { setTour: (l) => (TOUR = l), tourStops: () => TOUR, showTour, stopTour, tourAt: () => tourI });
+  $('tourBtn').addEventListener('click', () => { closeIntro(); if (B.tours) return B.tours.menu(); tourI = -1; showTour(0); });
+  Object.assign(B.ui, { setTour: (l, n) => { TOUR = l; tourName = n || ''; }, tourStops: () => TOUR, showTour, stopTour, tourAt: () => tourI });
   $('tourNext').addEventListener('click', () => (tourI === TOUR.length - 1 ? stopTour() : showTour(tourI + 1)));
   $('tourPrev').addEventListener('click', () => showTour(tourI - 1));
   $('tourClose').addEventListener('click', stopTour);
@@ -362,7 +362,7 @@
   function closeIntro() { $('intro').hidden = true; store.set('b100.intro', '1'); }
   $('helpBtn').addEventListener('click', () => ($('intro').hidden = false));
   $('introClose').addEventListener('click', closeIntro);
-  $('introTour').addEventListener('click', () => { closeIntro(); showTour(0); });
+  $('introTour').addEventListener('click', () => { closeIntro(); B.tours ? B.tours.start('big') : showTour(0); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeIntro(); stopTour(); } });
   // ?capture: frame-by-frame mode used to render the promo video (no intro, no real-time loop)
   const CAPTURE = /[?&]capture/.test(location.search);

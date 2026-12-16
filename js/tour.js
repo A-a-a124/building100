@@ -1,4 +1,4 @@
-/* Building 19 - the guided tour: every place, every tool and every mode, one stop each. Each stop: [view, zone, title, text, tab, enter, leave, gameLike] */
+/* Building 19 - two guided tours: Big picture (the highlights) and Detailed (every place, tool and mode, one stop each). Each stop: [view, zone, title, text, tab, enter, leave, gameLike] */
 (function () {
   const B = window.B100, Wt = B.watch;
   const $ = (id) => document.getElementById(id);
@@ -78,5 +78,60 @@
     ['overview', null, 'Formal view', 'The Formal button at the top hides the game-like parts and sound for a management audience.'],
     ['overview', null, 'Your turn', 'Explore on your own: click anything, change the workload and forklifts at the bottom, and watch the numbers respond.'],
   ];
-  B.ui.setTour(STOPS);
+
+  // ---------- Big picture: the highlights only ----------
+  const PICK = ['Building 19', 'A live simulation', 'Pallet racking', 'How a twin works', 'Safety Watch', 'The live camera feed', 'Where the rules are broken', 'Look ahead', 'What if', 'Ask the twin', 'What if we add drones?', 'Your own data', 'Return on investment', 'Present'];
+  const more = (v) => { const b = $('tourMore'); if (b) b.hidden = !v; };
+  const BIG = PICK.map((t) => STOPS.find((x) => x[2] === t)).filter(Boolean).concat([
+    ['overview', null, 'That is the big picture', 'Every other feature, one by one, is in the Detailed tour. Continue with it below, or explore on your own.', null, () => more(true), () => more(false)],
+  ]);
+  const TOURS = { big: [BIG, 'Big picture'], detail: [STOPS, 'Detailed'] };
+  const mins = (l) => Math.max(1, Math.round((l.length * 9) / 60));
+
+  const css = document.createElement('style');
+  css.textContent = `
+  .tourpick .box { max-width: 560px; gap: 14px; }
+  .tourpick h3 { margin: 0; font: 700 20px var(--f-display); }
+  .tourpick .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tourpick .opt { text-align: left; display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; cursor: pointer; font: inherit; }
+  .tourpick .opt:hover, .tourpick .opt:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; outline: none; }
+  .tourpick .opt b { font: 700 16px var(--f-display); }
+  .tourpick .opt small { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+  .tourpick .opt span { color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .tourpick .opts { grid-template-columns: 1fr; } }`;
+  document.head.appendChild(css);
+
+  const pick = document.createElement('div');
+  pick.className = 'intro tourpick'; pick.hidden = true;
+  pick.innerHTML = `<div class="box" role="dialog" aria-labelledby="tpT">
+    <h3 id="tpT">Choose a guided tour</h3>
+    <div class="opts">
+      <button class="opt" data-k="big"><small>${BIG.length} stops, about ${mins(BIG)} min</small><b>Big picture</b><span>The highlights: the live warehouse, the twin, safety, planning ahead and the value. Best for a first look.</span></button>
+      <button class="opt" data-k="detail"><small>${STOPS.length} stops, about ${mins(STOPS)} min</small><b>Detailed</b><span>Every place, tool and mode, one stop each, in order. Back and Next move at your own pace.</span></button>
+    </div>
+    <div class="row"><button class="btn" data-k="">Cancel</button></div>
+  </div>`;
+  document.body.appendChild(pick);
+  pick.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (b) { pick.hidden = true; if (b.dataset.k) start(b.dataset.k); } else if (e.target === pick) pick.hidden = true;
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick.hidden = true; });
+
+  function start(k) {
+    const [list, name] = TOURS[k] || TOURS.big;
+    B.ui.stopTour(); B.ui.setTour(list, name); B.ui.showTour(0);
+  }
+  function menu() { B.ui.stopTour(); pick.hidden = false; pick.querySelector('.opt').focus(); }
+
+  // "Continue with the detailed tour" on the last Big picture stop
+  const mb = document.createElement('button');
+  mb.className = 'btn'; mb.id = 'tourMore'; mb.hidden = true; mb.textContent = 'Continue with the detailed tour';
+  $('tourNext').before(mb);
+  mb.addEventListener('click', () => start('detail'));
+  const id = $('introDetail');
+  if (id) id.addEventListener('click', () => { $('introClose').click(); start('detail'); });
+
+  B.ui.setTour(STOPS, 'Detailed');
+  B.tours = { start, menu, big: BIG, detail: STOPS };
 })();
