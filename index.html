@@ -142,6 +142,17 @@ button { cursor: pointer; }
   .brand p { display: none; }
   .how { grid-template-columns: 1fr; }
 }
+/* Touch tablets such as the iPad (touch only, no mouse, so a PC never matches): a tighter top bar and a smaller site map */
+@media (hover: none) and (pointer: coarse) and (min-width: 700px) {
+  .top { gap: 5px; padding-block: 8px; }
+  .brand p { display: none; }
+  .brand h1 { font-size: 14px; }
+  .top .databadge { font-size: 9px; padding: 1px 7px; letter-spacing: 0.02em; }
+  .top .btn { padding: 7px 8px; font-size: 12.5px; gap: 5px; min-height: 36px; }
+  .top .btn svg { width: 15px; height: 15px; }
+  .mmap canvas { width: 176px !important; height: auto !important; }
+  #vDrive { display: none !important; } /* driving needs a keyboard */
+}
 /* Phones: one scrolling row of views, no site map, weather chip at the bottom, controls that scroll sideways */
 @media (max-width: 760px) {
   .ovl.views { flex-wrap: nowrap !important; overflow-x: auto; right: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }

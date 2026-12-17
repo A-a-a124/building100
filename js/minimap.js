@@ -12,7 +12,7 @@
   const css = document.createElement('style');
   css.textContent = `.mmap { position: absolute; z-index: 3; right: 12px; top: 104px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
     .mmhead { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 5px 10px; font: 600 12px var(--f-body, inherit); color: var(--muted); cursor: pointer; }
-    .mmap canvas { display: block; width: ${CW}px; height: ${CH}px; cursor: crosshair; } .mmap.closed canvas { display: none; } body.cine .mmap { display: none; }`;
+    .mmap canvas { display: block; width: ${CW}px; height: ${CH}px; cursor: crosshair; } .mmap.closed canvas { display: none !important; } body.cine .mmap { display: none; }`;
   document.head.appendChild(css);
   const head = box.querySelector('.mmhead'), cv = box.querySelector('canvas');
   // the view buttons wrap to more rows as the window narrows: everything on the right stacks underneath them
@@ -34,7 +34,7 @@
   if (window.ResizeObserver) { const ro = new ResizeObserver(stack); [viewsBar, box, stage].forEach((e) => ro.observe(e)); }
   setTimeout(stack, 300);
   const setOpen = (o) => { box.classList.toggle('closed', !o); head.setAttribute('aria-expanded', o); head.querySelector('b').textContent = o ? '–' : '+'; store.set('b100.map', o ? '1' : '0'); };
-  setOpen(store.get('b100.map') ? store.get('b100.map') === '1' : innerWidth > 760);
+  setOpen(store.get('b100.map') ? store.get('b100.map') === '1' : innerWidth > 760 && !matchMedia('(hover: none) and (pointer: coarse)').matches); // touch tablets start with the map folded
   head.addEventListener('click', () => setOpen(box.classList.contains('closed')));
 
   const ratio = Math.min(devicePixelRatio || 1, 2);
